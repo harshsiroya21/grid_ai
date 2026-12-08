@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: #ffffff;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .container { width: 1400px; background: #fff; padding: 20px 30px; }
+  .mermaid { text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#E8E4FF',
+      primaryTextColor: '#1A1A2E',
+      primaryBorderColor: '#7C6CF0',
+      lineColor: '#7C6CF0',
+      secondaryColor: '#E0FBF5',
+      tertiaryColor: '#FFF3E0',
+      actorBkg: '#E8E4FF',
+      actorBorder: '#7C6CF0',
+      actorTextColor: '#1A1A2E',
+      activationBkgColor: '#F0EDFF',
+      activationBorderColor: '#7C6CF0',
+      signalColor: '#1A1A2E',
+      fontFamily: 'Segoe UI, Inter, sans-serif',
+      fontSize: '13px',
+      noteBkgColor: '#FFF8E8',
+      noteBorderColor: '#E5A54B',
+    },
+  });
+</script>
+</head>
+<body>
+<div class="container">
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User as 🏠 User
+    participant React as ⚛️ React 19 SPA<br/>(Vite + Router)
+    participant Auth as 🔐 Supabase Auth<br/>(JWT + OAuth)
+    participant Flask as 🐍 Flask API<br/>(Python Backend)
+    participant Processor as 📊 Data Processor<br/>(Pandas + NumPy)
+    participant ML as 🤖 ML Tournament<br/>(scikit-learn + XGBoost)
+    participant Tariff as 💰 Tariff Engine<br/>(5-Tier Slabs / ToD)
+    participant DB as 🗄️ Supabase PostgreSQL<br/>(RLS Enabled)
+
+    Note over User, DB: Phase 1 — Authentication & Session
+
+    User->>React: Open ElectroBill App
+    React->>Auth: Check JWT session
+    Auth-->>React: Session valid / null
+    User->>React: Sign In (Email / Google OAuth)
+    React->>Auth: authenticate(credentials)
+    Auth-->>React: JWT token + user profile
+    React->>React: Store session, show nav
+
+    Note over User, DB: Phase 2 — Data Ingestion & Preprocessing
+
+    User->>React: Upload CSV (drag & drop)
+    React->>Flask: POST /api/upload (FormData)
+    Flask->>Processor: parse_csv(content)
+    Processor->>Processor: detect_mode() → residential/industrial
+    Processor->>Processor: validate_data(df, mode)
+    Processor->>Processor: engineer_features() → 15+ derived columns
+    Processor-->>Flask: features_df + feature_columns
+    Flask-->>React: {mode, rows, columns, preview}
+    React->>React: Display Data Preview table
+    User->>React: Click "Save to DB"
+    React->>DB: INSERT saved_bills (RLS: user_id)
+    DB-->>React: Saved confirmation
+
+    Note over User, DB: Phase 3 — ML Prediction Tournament
+
+    User->>React: Click "Run Prediction"
+    React->>Flask: POST /api/predict
+    Flask->>ML: train_and_evaluate(X, y)
+    ML->>ML: Train Linear Regression (OLS)
+    ML->>ML: Train Polynomial Regression (deg=2)
+    ML->>ML: Train SVR (RBF kernel)
+    ML->>ML: Train Random Forest (100 trees)
+    ML->>ML: Train Gradient Boosting (100 stages)
+    ML->>ML: Train XGBoost (100 estimators)
+    ML->>ML: 5-fold Walk-Forward CV
+    ML->>ML: Rank by composite score
+    ML-->>Flask: {best_model, results[], predictions[]}
+    Flask->>Tariff: calculate_bill(predicted_kwh)
+    Tariff-->>Flask: slab_breakdown + total_bill
+    Flask-->>React: {predictions, model_comparison, feature_importance, bill_breakdown}
+    React->>React: Render KPIs + charts
+    React->>DB: INSERT prediction_history (auto-save)
+    DB-->>React: Logged to PostgreSQL
+
+    Note over User, DB: Phase 4 — Analysis & Optimization
+
+    User->>React: Navigate to Breakdown
+    React->>Flask: GET /api/breakdown
+    Flask->>Processor: data_driven_breakdown(raw_df)
+    Flask-->>React: {appliances[], by_category, top_consumers}
+    User->>React: Navigate to Suggestions
+    React->>Flask: GET /api/suggestions
+    Flask-->>React: {suggestions[] with ₹ savings}
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GRID — UML Class Architecture Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    padding: 12px 20px;
+    width: 1540px;
+    height: 780px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-container {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    height: 100%;
+    padding: 14px 22px 10px 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .badge-tag {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .canvas {
+    flex: 1;
+    position: relative;
+    width: 100%;
+  }
+
+  /* Class Boxes */
+  .uml-class {
+    position: absolute;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    font-size: 11px;
+  }
+  .uml-header {
+    padding: 6px 10px;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+  }
+  .uml-header .stereotype {
+    font-size: 9.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .uml-header .class-name {
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+  }
+  
+  .theme-auth   .uml-header { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .theme-data   .uml-header { background: linear-gradient(135deg, #0f766e, #0d9488); }
+  .theme-proc   .uml-header { background: linear-gradient(135deg, #4338ca, #6366f1); }
+  .theme-ml     .uml-header { background: linear-gradient(135deg, #701a75, #9333ea); }
+  .theme-tariff .uml-header { background: linear-gradient(135deg, #b45309, #d97706); }
+  .theme-tips   .uml-header { background: linear-gradient(135deg, #15803d, #16a34a); }
+
+  .uml-section {
+    padding: 5px 8px;
+    line-height: 1.5;
+    font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+    font-size: 10.5px;
+    color: #334155;
+  }
+  .uml-section.attrs {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .uml-section.methods {
+    background: #ffffff;
+  }
+  .pub { color: #0284c7; font-weight: bold; margin-right: 3px; }
+  .priv { color: #dc2626; font-weight: bold; margin-right: 3px; }
+
+  svg.connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .rel-label {
+    font-size: 10.5px;
+    fill: #475569;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .card-label {
+    font-size: 10.5px;
+    fill: #1e3a8a;
+    font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="header">
+    <div>
+      <div class="title">⚡ Fig 3.1: GRID ElectroBill Predictor — UML Class Architecture</div>
+      <div class="subtitle">Complete Object-Oriented Domain Model across Auth, Ingestion, ML Tournament, Tariff Calculation & Persistence</div>
+    </div>
+    <div class="badge-tag">PostgreSQL RLS + Supabase Auth + Flask Backend</div>
+  </div>
+
+  <div class="canvas">
+    <svg class="connections" viewBox="0 0 1480 700">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+
+      <!-- User -> SavedBill -->
+      <path d="M 150 170 L 150 230" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="156" y="190" class="card-label">1</text>
+      <text x="156" y="222" class="card-label">1..*</text>
+      <text x="160" y="205" class="rel-label">owns &amp; secures (RLS)</text>
+
+      <!-- SavedBill -> BillReading -->
+      <path d="M 150 422 L 150 450" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="156" y="438" class="card-label">1</text>
+      <text x="156" y="448" class="card-label">1..*</text>
+      <text x="165" y="440" class="rel-label">contains</text>
+
+      <!-- SavedBill -> DataProcessor -->
+      <path d="M 290 310 L 370 310" stroke="#64748b" stroke-width="1.8" fill="none" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+      <text x="296" y="302" class="rel-label">ingests &amp; parses</text>
+
+      <!-- DataProcessor -> MLTrainer -->
+      <path d="M 640 310 L 730 310" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="646" y="302" class="rel-label">feeds features</text>
+
+      <!-- MLTrainer -> TariffCalculator -->
+      <path d="M 1010 260 L 1100 260" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="1015" y="252" class="rel-label">forecast kWh</text>
+
+      <!-- MLTrainer -> SuggestionEngine -->
+      <path d="M 1010 380 L 1100 380" stroke="#64748b" stroke-width="1.8" fill="none" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+      <text x="1015" y="372" class="rel-label">telemetry</text>
+
+      <!-- MLTrainer -> ModelComparison -->
+      <path d="M 870 435 L 870 450" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="876" y="445" class="rel-label">evaluates</text>
+
+      <!-- MLTrainer -> PredictionHistory -->
+      <path d="M 750 435 L 590 450" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+      <text x="640" y="440" class="rel-label">persists run</text>
+    </svg>
+
+    <!-- Col 1: Entities -->
+    <!-- Class 1: User -->
+    <div class="uml-class theme-auth" style="left: 20px; top: 10px; width: 260px;">
+      <div class="uml-header">
+        <span class="stereotype">«Entity / Supabase Auth»</span>
+        <span class="class-name">User</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> id : UUID<br>
+        <span class="pub">+</span> email : String<br>
+        <span class="pub">+</span> full_name : String<br>
+        <span class="pub">+</span> avatar_url : String<br>
+        <span class="pub">+</span> created_at : Timestamp
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> signUp(email, pass) : JWT<br>
+        <span class="pub">+</span> signIn(email, pass) : Session
+      </div>
+    </div>
+
+    <!-- Class 2: SavedBill -->
+    <div class="uml-class theme-data" style="left: 20px; top: 230px; width: 260px;">
+      <div class="uml-header">
+        <span class="stereotype">«Entity / PostgreSQL RLS»</span>
+        <span class="class-name">SavedBill</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> id : UUID<br>
+        <span class="pub">+</span> user_id : UUID [FK -> User]<br>
+        <span class="pub">+</span> name : String<br>
+        <span class="pub">+</span> mode : Enum("residential","industrial")<br>
+        <span class="pub">+</span> row_count : Integer<br>
+        <span class="pub">+</span> raw_csv : Text<br>
+        <span class="pub">+</span> metrics : JSON
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> saveToDatabase() : Boolean<br>
+        <span class="pub">+</span> parseToDataframe() : DataFrame
+      </div>
+    </div>
+
+    <!-- Class 3: BillReading -->
+    <div class="uml-class theme-data" style="left: 20px; top: 450px; width: 260px;">
+      <div class="uml-header">
+        <span class="stereotype">«Entity / Granular Records»</span>
+        <span class="class-name">BillReading</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> id : UUID<br>
+        <span class="pub">+</span> bill_id : UUID [FK -> SavedBill]<br>
+        <span class="pub">+</span> reading_date : Date<br>
+        <span class="pub">+</span> kwh_consumed : Float<br>
+        <span class="pub">+</span> bill_amount : Float<br>
+        <span class="pub">+</span> avg_temperature : Float
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> calculateDailyLoad() : Float
+      </div>
+    </div>
+
+    <!-- Col 2: Services -->
+    <!-- Class 4: DataProcessor -->
+    <div class="uml-class theme-proc" style="left: 370px; top: 170px; width: 270px;">
+      <div class="uml-header">
+        <span class="stereotype">«Service / Pandas &amp; NumPy»</span>
+        <span class="class-name">DataProcessor</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="priv">-</span> raw_df : DataFrame<br>
+        <span class="pub">+</span> detected_mode : String<br>
+        <span class="pub">+</span> granularity : String
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> parse_csv(stream) : DataFrame<br>
+        <span class="pub">+</span> detect_mode(df) : String<br>
+        <span class="pub">+</span> validate_columns(df) : Dict<br>
+        <span class="pub">+</span> synthesize_lags(lags=[1,2,3]) : DF<br>
+        <span class="pub">+</span> compute_rolling_stats(w=3) : DF<br>
+        <span class="pub">+</span> engineer_features() : (X, y)
+      </div>
+    </div>
+
+    <!-- Class 8: PredictionHistory -->
+    <div class="uml-class theme-data" style="left: 450px; top: 450px; width: 250px;">
+      <div class="uml-header">
+        <span class="stereotype">«Entity / Time-Series Log»</span>
+        <span class="class-name">PredictionHistory</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> id : UUID<br>
+        <span class="pub">+</span> user_id : UUID<br>
+        <span class="pub">+</span> predicted_bill : Float<br>
+        <span class="pub">+</span> conf_lower : Float<br>
+        <span class="pub">+</span> conf_upper : Float<br>
+        <span class="pub">+</span> best_model : String
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> persistRecord() : Void
+      </div>
+    </div>
+
+    <!-- Col 3: ML Engine -->
+    <!-- Class 5: MLTrainer -->
+    <div class="uml-class theme-ml" style="left: 730px; top: 120px; width: 280px;">
+      <div class="uml-header">
+        <span class="stereotype">«Engine / 6-Model Tournament»</span>
+        <span class="class-name">MLTrainer</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> models : Dict&lt;String, BaseEstimator&gt;<br>
+        <span class="priv">-</span> cv_splits : Integer = 5<br>
+        <span class="pub">+</span> best_model_name : String<br>
+        <span class="pub">+</span> feature_importances : Dict
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> init_tournament_models() : Void<br>
+        <span class="pub">+</span> walk_forward_cv(X, y) : Dict<br>
+        <span class="pub">+</span> train_and_rank(X, y) : Leaderboard<br>
+        <span class="pub">+</span> predict_forecast(steps=1) : Float<br>
+        <span class="pub">+</span> compute_confidence_intervals() : (lo, hi)
+      </div>
+    </div>
+
+    <!-- Class 9: ModelComparison -->
+    <div class="uml-class theme-proc" style="left: 750px; top: 450px; width: 250px;">
+      <div class="uml-header">
+        <span class="stereotype">«Entity / Benchmark»</span>
+        <span class="class-name">ModelComparison</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> id : UUID<br>
+        <span class="pub">+</span> model_name : String<br>
+        <span class="pub">+</span> accuracy_pct : Float<br>
+        <span class="pub">+</span> r2_score : Float<br>
+        <span class="pub">+</span> mae_inr : Float<br>
+        <span class="pub">+</span> rank : Integer
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> formatForLeaderboard()
+      </div>
+    </div>
+
+    <!-- Col 4: Tariff & Suggestions -->
+    <!-- Class 6: TariffCalculator -->
+    <div class="uml-class theme-tariff" style="left: 1100px; top: 120px; width: 270px;">
+      <div class="uml-header">
+        <span class="stereotype">«Domain Engine / Regulatory Slab»</span>
+        <span class="class-name">TariffCalculator</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> DISCOM_PRESETS : Dict<br>
+        <span class="pub">+</span> active_discom : String = "MUMBAI_BEST"<br>
+        <span class="priv">-</span> slab_tiers : List&lt;Tuple&gt;
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> calculate_residential_slab(kwh) : Bill<br>
+        <span class="pub">+</span> calculate_tod_industrial(kwh, pf) : Bill<br>
+        <span class="pub">+</span> evaluate_power_factor_penalty(pf)<br>
+        <span class="pub">+</span> generate_bill_breakdown(kwh) : JSON
+      </div>
+    </div>
+
+    <!-- Class 7: SuggestionEngine -->
+    <div class="uml-class theme-tips" style="left: 1100px; top: 380px; width: 270px;">
+      <div class="uml-header">
+        <span class="stereotype">«Advisor / 15-Rule Engine»</span>
+        <span class="class-name">SuggestionEngine</span>
+      </div>
+      <div class="uml-section attrs">
+        <span class="pub">+</span> rules_repository : List&lt;Rule&gt;<br>
+        <span class="pub">+</span> high_priority_count : Integer<br>
+        <span class="pub">+</span> estimated_monthly_savings : Float
+      </div>
+      <div class="uml-section methods">
+        <span class="pub">+</span> evaluate_ac_cooling_spike(df) : Tip<br>
+        <span class="pub">+</span> evaluate_solar_rooftop_roi(df) : Tip<br>
+        <span class="pub">+</span> evaluate_baseload_leakage(df) : Tip<br>
+        <span class="pub">+</span> get_prioritized_recommendations()
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">
+    <div>Architecture: <strong>Model-View-Controller (MVC) + Service Layer Architecture</strong></div>
+    <div>Row-Level Security (RLS) policies enforce multi-tenant isolation across all persisted PostgreSQL tables</div>
+    <div>⚡ GRID ElectroBill Predictor v2.0</div>
+  </div>
+</div>
+
+</body>
+</html>

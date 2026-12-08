@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: #ffffff;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .container {
+    width: 1400px;
+    background: #fff;
+    padding: 20px 30px;
+  }
+  .mermaid {
+    text-align: center;
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#E8E4FF',
+      primaryTextColor: '#1A1A2E',
+      primaryBorderColor: '#7C6CF0',
+      lineColor: '#7C6CF0',
+      secondaryColor: '#E0FBF5',
+      tertiaryColor: '#FFF3E0',
+      fontFamily: 'Segoe UI, Inter, sans-serif',
+      fontSize: '13px',
+      classText: '#1A1A2E',
+    },
+  });
+</script>
+</head>
+<body>
+<div class="container">
+<div class="mermaid">
+classDiagram
+    direction TB
+
+    class User {
+        +UUID id
+        +String email
+        +String full_name
+        +String avatar_url
+        +String provider
+        +DateTime created_at
+        +signUp()
+        +signIn()
+        +signOut()
+    }
+
+    class SavedBill {
+        +UUID id
+        +UUID user_id
+        +String name
+        +String mode
+        +Integer row_count
+        +JSON columns
+        +Text raw_csv
+        +JSON preview_data
+        +JSON metrics
+        +DateTime created_at
+        +save()
+        +delete()
+        +loadCSV()
+    }
+
+    class BillReading {
+        +UUID id
+        +UUID bill_id
+        +UUID user_id
+        +DateTime reading_date
+        +Numeric kwh_consumed
+        +Numeric bill_amount
+        +JSON extra_features
+    }
+
+    class PredictionHistory {
+        +UUID id
+        +UUID user_id
+        +UUID bill_id
+        +String mode
+        +Numeric predicted_amount
+        +Numeric confidence_lower
+        +Numeric confidence_upper
+        +String granularity
+        +String best_model
+        +JSON input_features
+        +JSON full_results
+        +DateTime created_at
+    }
+
+    class ModelComparison {
+        +UUID id
+        +UUID user_id
+        +UUID bill_id
+        +String mode
+        +String best_model
+        +JSON models
+        +DateTime created_at
+    }
+
+    class SavingsAudit {
+        +UUID id
+        +UUID user_id
+        +UUID bill_id
+        +Numeric total_savings
+        +JSON suggestions
+        +JSON equipment_breakdown
+        +DateTime created_at
+    }
+
+    class DataProcessor {
+        +parse_csv(content)
+        +detect_mode(df)
+        +validate_data(df, mode)
+        +engineer_residential_features(df)
+        +engineer_industrial_features(df)
+        +get_feature_columns(df, mode)
+    }
+
+    class MLTrainer {
+        +train_and_evaluate(X, y)
+        +predict_next(model, X, n_months)
+        +get_feature_importance(model, cols)
+        -Linear Regression
+        -Polynomial deg2
+        -SVR RBF
+        -Random Forest
+        -Gradient Boosting
+        -XGBoost
+    }
+
+    class TariffCalculator {
+        +calculate_residential_bill(kwh, city)
+        +calculate_industrial_bill(data)
+        +CITY_SLABS
+        -5 tier progressive slabs
+        -ToD multi rate pricing
+        -demand surcharge
+        -PF penalty
+    }
+
+    class SuggestionEngine {
+        +get_residential_suggestions(data)
+        +get_industrial_suggestions(data)
+        -15 rule evaluation engine
+        -savings quantification INR
+        -priority classification
+    }
+
+    User "1" --> "*" SavedBill : owns
+    User "1" --> "*" PredictionHistory : generates
+    User "1" --> "*" ModelComparison : trains
+    User "1" --> "*" SavingsAudit : audits
+    SavedBill "1" --> "*" BillReading : contains
+    SavedBill "1" --> "0..*" PredictionHistory : feeds
+    SavedBill "1" --> "0..*" ModelComparison : evaluates
+    SavedBill "1" --> "0..*" SavingsAudit : analyzes
+    DataProcessor ..> SavedBill : processes
+    MLTrainer ..> PredictionHistory : produces
+    MLTrainer ..> ModelComparison : generates
+    TariffCalculator ..> PredictionHistory : calculates bill
+    SuggestionEngine ..> SavingsAudit : generates tips
+</div>
+</div>
+</body>
+</html>

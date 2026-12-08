@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: #ffffff;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .container { width: 1400px; background: #fff; padding: 20px 30px; }
+  .mermaid { text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#7C6CF0',
+      primaryTextColor: '#1A1A2E',
+      primaryBorderColor: '#7C6CF0',
+      lineColor: '#7C6CF0',
+      fontFamily: 'Segoe UI, Inter, sans-serif',
+      fontSize: '13px',
+    },
+    gantt: {
+      titleTopMargin: 20,
+      barHeight: 28,
+      barGap: 6,
+      topPadding: 60,
+      sidePadding: 60,
+      numberSectionStyles: 4,
+      fontSize: 13,
+    },
+  });
+</script>
+</head>
+<body>
+<div class="container">
+<div class="mermaid">
+gantt
+    title GRID ElectroBill Predictor — Project Development Timeline
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+
+    section Research & Planning
+    Literature Review & Problem Analysis        :done, r1, 2026-01-06, 14d
+    System Architecture Design                  :done, r2, 2026-01-15, 10d
+    Technology Stack Selection                  :done, r3, 2026-01-20, 5d
+    Database Schema Design (Supabase)           :done, r4, 2026-01-22, 7d
+
+    section Backend Development
+    Flask API Server Setup                      :done, b1, 2026-01-27, 5d
+    CSV Parser & Data Processor Module          :done, b2, 2026-02-01, 10d
+    Feature Engineering Pipeline (15+ features) :done, b3, 2026-02-08, 12d
+    ML Model Training Tournament                :done, b4, 2026-02-15, 14d
+    Walk-Forward Cross-Validation               :done, b5, 2026-02-22, 7d
+    Residential Tariff Slab Calculator          :done, b6, 2026-03-01, 7d
+    Industrial ToD Tariff Engine                :done, b7, 2026-03-05, 7d
+    Appliance Breakdown Calculator              :done, b8, 2026-03-10, 5d
+    Suggestion Engine (15 Rules)                :done, b9, 2026-03-12, 7d
+
+    section Frontend Development
+    React 19 + Vite Project Setup               :done, f1, 2026-02-01, 3d
+    Design System & Glassmorphism Tokens        :done, f2, 2026-02-03, 7d
+    Landing Page (3D Vortex Animation)          :done, f3, 2026-02-08, 10d
+    Dashboard Analytics Page                    :done, f4, 2026-02-15, 7d
+    Data Input & CSV Upload Module              :done, f5, 2026-02-20, 7d
+    Prediction Page & ML Visualization          :done, f6, 2026-03-01, 10d
+    Model Comparison Page                       :done, f7, 2026-03-08, 5d
+    Bill Breakdown & Appliance Charts           :done, f8, 2026-03-12, 7d
+    Saving Suggestions Page                     :done, f9, 2026-03-17, 5d
+    Validation & OLS Diagnostics Page           :done, f10, 2026-03-20, 5d
+
+    section Authentication & Cloud
+    Supabase Auth Integration (JWT)             :done, a1, 2026-03-01, 7d
+    Google OAuth Provider Setup                 :done, a2, 2026-03-05, 3d
+    PostgreSQL RLS Policies                     :done, a3, 2026-03-07, 5d
+    Saved Bills CRUD & Persistence              :done, a4, 2026-03-10, 7d
+    Prediction History Cloud Logging            :done, a5, 2026-03-15, 5d
+
+    section Testing & Documentation
+    API Integration & Stress Testing            :done, t1, 2026-03-20, 7d
+    ML Walk-Forward Validation Tests            :done, t2, 2026-03-22, 5d
+    Frontend E2E & Security Testing             :done, t3, 2026-03-25, 5d
+    Synopsis & Documentation                    :done, t4, 2026-03-28, 7d
+    Final Review & Deployment                   :done, t5, 2026-04-01, 5d
+</div>
+</div>
+</body>
+</html>

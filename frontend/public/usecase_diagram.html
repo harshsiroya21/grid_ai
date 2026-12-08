@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: #ffffff;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .container { width: 1200px; background: #fff; padding: 20px 30px; }
+  .mermaid { text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#E8E4FF',
+      primaryTextColor: '#1A1A2E',
+      primaryBorderColor: '#7C6CF0',
+      lineColor: '#7C6CF0',
+      secondaryColor: '#E0FBF5',
+      tertiaryColor: '#FFF3E0',
+      actorBkg: '#E8E4FF',
+      actorBorder: '#7C6CF0',
+      actorTextColor: '#1A1A2E',
+      fontFamily: 'Segoe UI, Inter, sans-serif',
+      fontSize: '13px',
+    },
+  });
+</script>
+</head>
+<body>
+<div class="container">
+<div class="mermaid">
+flowchart TB
+    subgraph Actors
+        Consumer["🏠 Consumer<br/>(Residential / Industrial)"]
+    end
+
+    subgraph DataIngestion["📂 Data Ingestion"]
+        UC1["Upload CSV File<br/>(Drag & Drop)"]
+        UC2["Load Sample Data"]
+        UC3["Browse Saved<br/>DB Bills"]
+        UC4["Save Dataset<br/>to PostgreSQL"]
+    end
+
+    subgraph Analytics["📊 Analytics & Dashboard"]
+        UC5["View Dashboard<br/>KPI Metrics"]
+        UC6["View kWh &<br/>Bill Trend Charts"]
+        UC7["Temperature vs<br/>Consumption Analysis"]
+    end
+
+    subgraph MLPrediction["🤖 ML Prediction Engine"]
+        UC8["Run ML<br/>Prediction Tournament"]
+        UC9["Compare Model<br/>Performance"]
+        UC10["View Feature<br/>Importance"]
+        UC11["View Prediction<br/>History"]
+    end
+
+    subgraph BillAnalysis["💰 Bill & Breakdown"]
+        UC12["Residential 5-Tier<br/>Slab Breakdown"]
+        UC13["Industrial ToD<br/>Tariff Analysis"]
+        UC14["Appliance/Machine<br/>Consumption Breakdown"]
+    end
+
+    subgraph Optimization["💡 Optimization"]
+        UC15["View Energy<br/>Saving Tips"]
+        UC16["Savings Quantification<br/>(₹/month)"]
+    end
+
+    subgraph Auth["🔐 Authentication"]
+        UC17["Sign Up /<br/>Sign In"]
+        UC18["Google OAuth"]
+        UC19["JWT Session<br/>Management"]
+    end
+
+    subgraph System["⚙️ System (Auto)"]
+        SYS1["Auto-Detect Mode<br/>(Residential/Industrial)"]
+        SYS2["Feature Engineering<br/>(15+ Features)"]
+        SYS3["Walk-Forward<br/>Cross-Validation"]
+        SYS4["Row Level Security<br/>(RLS)"]
+    end
+
+    Consumer --> UC1
+    Consumer --> UC2
+    Consumer --> UC3
+    Consumer --> UC4
+    Consumer --> UC5
+    Consumer --> UC6
+    Consumer --> UC7
+    Consumer --> UC8
+    Consumer --> UC9
+    Consumer --> UC10
+    Consumer --> UC11
+    Consumer --> UC12
+    Consumer --> UC13
+    Consumer --> UC14
+    Consumer --> UC15
+    Consumer --> UC16
+    Consumer --> UC17
+    Consumer --> UC18
+
+    UC1 -.-> SYS1
+    UC8 -.-> SYS2
+    UC8 -.-> SYS3
+    UC17 -.-> UC19
+    UC19 -.-> SYS4
+
+    style Actors fill:#F0EDFF,stroke:#7C6CF0,stroke-width:2px
+    style DataIngestion fill:#F8F7FF,stroke:#7C6CF0,stroke-width:1px
+    style Analytics fill:#F0FBF8,stroke:#3ECFB4,stroke-width:1px
+    style MLPrediction fill:#FFF8F0,stroke:#E5A54B,stroke-width:1px
+    style BillAnalysis fill:#FFF0F0,stroke:#E8729A,stroke-width:1px
+    style Optimization fill:#F0FFF0,stroke:#3ECFB4,stroke-width:1px
+    style Auth fill:#F5F0FF,stroke:#7C6CF0,stroke-width:1px
+    style System fill:#F8F8F8,stroke:#999,stroke-width:1px,stroke-dasharray: 5 5
+</div>
+</div>
+</body>
+</html>

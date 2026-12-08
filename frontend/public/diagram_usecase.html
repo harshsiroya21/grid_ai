@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GRID — UML Use Case Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    padding: 16px 24px;
+    width: 1540px;
+    height: 840px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-container {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    height: 100%;
+    padding: 16px 24px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .badge-tag {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .canvas {
+    flex: 1;
+    position: relative;
+    width: 100%;
+  }
+
+  /* Actor styling */
+  .actor-box {
+    position: absolute;
+    width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 5;
+  }
+  .actor-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    margin-bottom: 6px;
+  }
+  .actor-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .actor-role {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  /* System Boundary */
+  .system-boundary {
+    position: absolute;
+    left: 170px;
+    right: 170px;
+    top: 5px;
+    bottom: 5px;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 14px 16px;
+  }
+  .boundary-title {
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 2px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  /* Category Columns */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    height: 100%;
+    padding-top: 8px;
+  }
+  .category-col {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .col-header {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .col-1 .col-header { color: #0284c7; border-color: #38bdf8; }
+  .col-2 .col-header { color: #7c3aed; border-color: #a78bfa; }
+  .col-3 .col-header { color: #b45309; border-color: #f59e0b; }
+  .col-4 .col-header { color: #15803d; border-color: #4ade80; }
+
+  /* Use Case Ovals */
+  .use-case-oval {
+    border-radius: 20px;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #1e293b;
+    border: 1.5px solid;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .use-case-oval .sub {
+    font-size: 9px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  .col-1 .use-case-oval { border-color: #7dd3fc; background: #f0f9ff; }
+  .col-2 .use-case-oval { border-color: #c4b5fd; background: #f5f3ff; }
+  .col-3 .use-case-oval { border-color: #fde68a; background: #fffbeb; }
+  .col-4 .use-case-oval { border-color: #bbf7d0; background: #f0fdf4; }
+
+  .rel-tag {
+    font-size: 8.5px;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+
+  svg.usecase-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="header">
+    <div>
+      <div class="title">⚡ Fig 3.2: GRID ElectroBill Predictor — UML Use Case Diagram</div>
+      <div class="subtitle">Functional Interactions between Primary Consumers, System Automated Modules & Supabase Cloud Services</div>
+    </div>
+    <div class="badge-tag">UML 2.5 Standard Architecture</div>
+  </div>
+
+  <div class="canvas">
+    <svg class="usecase-lines" viewBox="0 0 1480 700">
+      <!-- Actor 1 (Consumer) clean connections to use cases -->
+      <line x1="130" y1="230" x2="200" y2="105" stroke="#3b82f6" stroke-width="1.8"/>
+      <line x1="130" y1="245" x2="200" y2="175" stroke="#3b82f6" stroke-width="1.8"/>
+      <line x1="130" y1="260" x2="200" y2="245" stroke="#3b82f6" stroke-width="1.8"/>
+      <line x1="130" y1="275" x2="200" y2="385" stroke="#3b82f6" stroke-width="1.8"/>
+      <line x1="130" y1="290" x2="200" y2="455" stroke="#3b82f6" stroke-width="1.8"/>
+
+      <!-- Actor 2 (Supabase & Cloud Services) clean connections -->
+      <line x1="1350" y1="230" x2="1280" y2="105" stroke="#10b981" stroke-width="1.8"/>
+      <line x1="1350" y1="245" x2="1280" y2="175" stroke="#10b981" stroke-width="1.8"/>
+      <line x1="1350" y1="260" x2="1280" y2="245" stroke="#10b981" stroke-width="1.8"/>
+      <line x1="1350" y1="275" x2="1280" y2="385" stroke="#10b981" stroke-width="1.8"/>
+      <line x1="1350" y1="290" x2="1280" y2="455" stroke="#10b981" stroke-width="1.8"/>
+    </svg>
+
+    <!-- Actor 1: Consumer (Left) -->
+    <div class="actor-box" style="left: 15px; top: 220px;">
+      <div class="actor-icon">👤</div>
+      <div class="actor-name">Consumer</div>
+      <div class="actor-role">Residential &amp; Industrial User</div>
+    </div>
+
+    <!-- System Boundary Box -->
+    <div class="system-boundary">
+      <div class="boundary-title">GRID ElectroBill Predictor System</div>
+
+      <div class="category-grid">
+        <!-- Col 1: Data Ingestion & Preprocessing -->
+        <div class="category-col col-1">
+          <div class="col-header">📥 Data Ingestion</div>
+          <div class="use-case-oval">
+            Upload CSV Telemetry
+            <span class="sub">Drag &amp; drop billing files</span>
+          </div>
+          <div class="use-case-oval">
+            Load Preset Sample Data
+            <span class="sub">Bangalore / Jaipur / Industrial</span>
+          </div>
+          <div class="use-case-oval">
+            Auto-Detect Operational Mode
+            <span class="sub">Residential vs. Industrial</span>
+            <span class="rel-tag">«include»</span>
+          </div>
+          <div class="use-case-oval">
+            Persist Dataset to PostgreSQL
+            <span class="sub">Secured via Supabase RLS</span>
+          </div>
+          <div class="use-case-oval">
+            Synthesize 15+ Engineered Features
+            <span class="sub">Lags, rolling stats, degree days</span>
+            <span class="rel-tag">«include»</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Machine Learning Tournament -->
+        <div class="category-col col-2">
+          <div class="col-header">🧠 ML Tournament</div>
+          <div class="use-case-oval">
+            Trigger Prediction Tournament
+            <span class="sub">Train 6 regression models</span>
+          </div>
+          <div class="use-case-oval">
+            Walk-Forward Cross-Validation
+            <span class="sub">Chronological leak-free testing</span>
+            <span class="rel-tag">«include»</span>
+          </div>
+          <div class="use-case-oval">
+            Compare Model Accuracy &amp; R²
+            <span class="sub">Linear, Poly, SVR, RF, GBDT, XGB</span>
+          </div>
+          <div class="use-case-oval">
+            Inspect Feature Importance
+            <span class="sub">Max temp, seasonality, lag-1</span>
+          </div>
+          <div class="use-case-oval">
+            Generate Confidence Intervals
+            <span class="sub">95% upper &amp; lower bounds</span>
+            <span class="rel-tag">«extend»</span>
+          </div>
+        </div>
+
+        <!-- Col 3: Regulatory Tariff & Breakdown -->
+        <div class="category-col col-3">
+          <div class="col-header">⚡ Tariff &amp; Finance</div>
+          <div class="use-case-oval">
+            Calculate 5-Tier Slab Invoices
+            <span class="sub">Mumbai BEST, Delhi, Bangalore</span>
+          </div>
+          <div class="use-case-oval">
+            Compute Industrial ToD Multi-Rate
+            <span class="sub">Peak, normal, off-peak pricing</span>
+          </div>
+          <div class="use-case-oval">
+            Evaluate Power Factor Penalties
+            <span class="sub">Penalties for PF &lt; 0.90 lag</span>
+          </div>
+          <div class="use-case-oval">
+            Appliance Consumption Breakdown
+            <span class="sub">Baseload, cooling, heating, fans</span>
+          </div>
+          <div class="use-case-oval">
+            Visualize Monthly Bill Trends
+            <span class="sub">Area and bar chart projections</span>
+          </div>
+        </div>
+
+        <!-- Col 4: Advisory & Cloud Security -->
+        <div class="category-col col-4">
+          <div class="col-header">💡 Advisor &amp; Security</div>
+          <div class="use-case-oval">
+            Generate 15-Rule Saving Advice
+            <span class="sub">AC optimization, solar ROI, LEDs</span>
+          </div>
+          <div class="use-case-oval">
+            Quantify Monthly Cost Savings
+            <span class="sub">₹500 to ₹3,000/mo potential</span>
+            <span class="rel-tag">«extend»</span>
+          </div>
+          <div class="use-case-oval">
+            Authenticate via Supabase JWT
+            <span class="sub">Email/Password &amp; Google OAuth</span>
+          </div>
+          <div class="use-case-oval">
+            Enforce Row-Level Security (RLS)
+            <span class="sub">Strict tenant data isolation</span>
+            <span class="rel-tag">«include»</span>
+          </div>
+          <div class="use-case-oval">
+            Browse &amp; Manage Saved Bills
+            <span class="sub">Historical retrieval &amp; delete</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actor 2: Supabase & Services (Right) -->
+    <div class="actor-box" style="right: 15px; top: 220px;">
+      <div class="actor-icon" style="border-color: #10b981; background: #ecfdf5;">🗄️</div>
+      <div class="actor-name">Supabase &amp; Cloud</div>
+      <div class="actor-role">PostgreSQL DB, JWT Auth &amp; ML API</div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div>Actors: <strong>Primary (Consumer) &amp; Supporting (Supabase Auth, PostgreSQL DB, Scikit-Learn Engine)</strong></div>
+    <div>Strict use case encapsulation with «include» and «extend» relationships</div>
+    <div>⚡ GRID ElectroBill Predictor v2.0</div>
+  </div>
+</div>
+
+</body>
+</html>

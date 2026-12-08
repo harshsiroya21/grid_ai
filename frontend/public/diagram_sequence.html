@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GRID — UML Sequence Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    padding: 16px 24px;
+    width: 1540px;
+    height: 840px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-container {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    height: 100%;
+    padding: 14px 24px 12px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .badge-tag {
+    background: #fdf4ff;
+    border: 1px solid #f0abfc;
+    color: #a21caf;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .canvas {
+    flex: 1;
+    position: relative;
+    width: 100%;
+  }
+
+  /* Phase Bands */
+  .phase-band {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    border-radius: 6px;
+    border: 1px dashed;
+    display: flex;
+    align-items: flex-start;
+    padding: 3px 10px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .phase-1 { top: 58px; height: 110px; background: rgba(59, 130, 246, 0.03); border-color: #93c5fd; color: #1e40af; }
+  .phase-2 { top: 175px; height: 155px; background: rgba(13, 148, 136, 0.03); border-color: #5eead4; color: #115e59; }
+  .phase-3 { top: 338px; height: 195px; background: rgba(147, 51, 234, 0.03); border-color: #d8b4fe; color: #6b21a8; }
+  .phase-4 { top: 540px; height: 145px; background: rgba(234, 88, 12, 0.03); border-color: #fdba74; color: #9a3412; }
+
+  /* Lifeline Headers */
+  .lifeline-header {
+    position: absolute;
+    top: 2px;
+    width: 160px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 5;
+  }
+  .lifeline-header .role {
+    font-size: 9px;
+    font-weight: 500;
+    opacity: 0.85;
+    display: block;
+  }
+  .ll-1 { left: 50px;  background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .ll-2 { left: 290px; background: linear-gradient(135deg, #0f766e, #0d9488); }
+  .ll-3 { left: 530px; background: linear-gradient(135deg, #4338ca, #6366f1); }
+  .ll-4 { left: 770px; background: linear-gradient(135deg, #b45309, #d97706); }
+  .ll-5 { left: 1010px; background: linear-gradient(135deg, #701a75, #9333ea); }
+  .ll-6 { left: 1250px; background: linear-gradient(135deg, #15803d, #16a34a); }
+
+  /* Vertical Dashed Lifelines */
+  .lifeline-line {
+    position: absolute;
+    top: 48px;
+    bottom: 5px;
+    width: 2px;
+    border-left: 2px dashed #cbd5e1;
+    z-index: 2;
+  }
+  .lll-1 { left: 130px; }
+  .lll-2 { left: 370px; }
+  .lll-3 { left: 610px; }
+  .lll-4 { left: 850px; }
+  .lll-5 { left: 1090px; }
+  .lll-6 { left: 1330px; }
+
+  svg.sequence-arrows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .msg-text {
+    font-size: 10px;
+    font-weight: 600;
+    fill: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .ret-text {
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: #64748b;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-style: italic;
+  }
+
+  .act-bar {
+    position: absolute;
+    width: 12px;
+    background: #e2e8f0;
+    border: 1.5px solid #64748b;
+    border-radius: 2px;
+    z-index: 3;
+  }
+
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="header">
+    <div>
+      <div class="title">⚡ Fig 3.3: GRID ElectroBill Predictor — UML Sequence Diagram</div>
+      <div class="subtitle">End-to-End Execution Flow across Client SPA, Supabase Auth, Flask ML Pipeline & PostgreSQL Persistence</div>
+    </div>
+    <div class="badge-tag">Full-Stack Async REST Architecture</div>
+  </div>
+
+  <div class="canvas">
+    <div class="phase-band phase-1">Phase 1: User Authentication &amp; Session Bootstrap</div>
+    <div class="phase-band phase-2">Phase 2: Telemetry Ingestion, Auto-Detection &amp; Feature Engineering</div>
+    <div class="phase-band phase-3">Phase 3: Automated ML Tournament &amp; Tariff Forecasting</div>
+    <div class="phase-band phase-4">Phase 4: Energy Saving Optimization &amp; RLS Cloud Persistence</div>
+
+    <!-- Lifelines -->
+    <div class="lifeline-header ll-1">👤 Consumer<span class="role">Residential / Industrial</span></div>
+    <div class="lifeline-header ll-2">💻 React 19 Frontend<span class="role">Vite SPA + Recharts</span></div>
+    <div class="lifeline-header ll-3">🔐 Supabase Auth<span class="role">JWT + GoTrue Engine</span></div>
+    <div class="lifeline-header ll-4">⚙️ Flask REST API<span class="role">Python Backend Service</span></div>
+    <div class="lifeline-header ll-5">🧠 ML Pipeline<span class="role">Scikit-Learn + XGBoost</span></div>
+    <div class="lifeline-header ll-6">🗄️ PostgreSQL DB<span class="role">Supabase Cloud + RLS</span></div>
+
+    <div class="lifeline-line lll-1"></div>
+    <div class="lifeline-line lll-2"></div>
+    <div class="lifeline-line lll-3"></div>
+    <div class="lifeline-line lll-4"></div>
+    <div class="lifeline-line lll-5"></div>
+    <div class="lifeline-line lll-6"></div>
+
+    <!-- Activation Bars -->
+    <div class="act-bar" style="left: 124px; top: 78px; height: 80px;"></div>
+    <div class="act-bar" style="left: 364px; top: 82px; height: 75px;"></div>
+    <div class="act-bar" style="left: 604px; top: 92px; height: 50px;"></div>
+
+    <div class="act-bar" style="left: 124px; top: 195px; height: 120px;"></div>
+    <div class="act-bar" style="left: 364px; top: 200px; height: 110px;"></div>
+    <div class="act-bar" style="left: 844px; top: 210px; height: 90px;"></div>
+
+    <div class="act-bar" style="left: 124px; top: 355px; height: 165px;"></div>
+    <div class="act-bar" style="left: 364px; top: 360px; height: 155px;"></div>
+    <div class="act-bar" style="left: 844px; top: 370px; height: 140px;"></div>
+    <div class="act-bar" style="left: 1084px; top: 385px; height: 70px;"></div>
+
+    <div class="act-bar" style="left: 124px; top: 560px; height: 110px;"></div>
+    <div class="act-bar" style="left: 364px; top: 565px; height: 100px;"></div>
+    <div class="act-bar" style="left: 844px; top: 575px; height: 80px;"></div>
+    <div class="act-bar" style="left: 1324px; top: 595px; height: 50px;"></div>
+
+    <svg class="sequence-arrows" viewBox="0 0 1480 700">
+      <defs>
+        <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#1e3a8a"/>
+        </marker>
+        <marker id="arr-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+
+      <!-- PHASE 1: Auth -->
+      <line x1="135" y1="90" x2="364" y2="90" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="155" y="85" class="msg-text">1: Submit credentials (Email / OAuth)</text>
+
+      <line x1="371" y1="105" x2="604" y2="105" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="390" y="100" class="msg-text">2: signInWithPassword()</text>
+
+      <line x1="604" y1="135" x2="371" y2="135" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="410" y="130" class="ret-text">3: JWT Session Token &amp; User Profile</text>
+
+      <line x1="364" y1="150" x2="135" y2="150" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="160" y="145" class="ret-text">4: Store session, unlock app routes</text>
+
+      <!-- PHASE 2: Ingestion -->
+      <line x1="135" y1="210" x2="364" y2="210" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="155" y="205" class="msg-text">5: Upload billing CSV / select preset</text>
+
+      <line x1="371" y1="225" x2="844" y2="225" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="440" y="220" class="msg-text">6: POST /api/upload (raw CSV content)</text>
+
+      <path d="M 856 240 C 885 240, 885 262, 856 262" stroke="#0f766e" stroke-width="1.5" fill="none" marker-end="url(#arr-solid)"/>
+      <text x="892" y="254" class="msg-text">7: Auto-detect Mode &amp; Engineer 15+ Features</text>
+
+      <line x1="844" y1="285" x2="371" y2="285" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="450" y="280" class="ret-text">8: Parsed telemetry preview (12 rows, 23 features)</text>
+
+      <line x1="364" y1="305" x2="135" y2="305" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="160" y="300" class="ret-text">9: Render Data Preview table &amp; badge</text>
+
+      <!-- PHASE 3: ML Prediction -->
+      <line x1="135" y1="375" x2="364" y2="375" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="155" y="370" class="msg-text">10: Click "Run Prediction"</text>
+
+      <line x1="371" y1="390" x2="844" y2="390" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="440" y="385" class="msg-text">11: POST /api/predict (features)</text>
+
+      <line x1="856" y1="405" x2="1084" y2="405" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="880" y="400" class="msg-text">12: Execute 6-Model Tournament &amp; Walk-Forward CV</text>
+
+      <path d="M 1096 420 C 1125 420, 1125 442, 1096 442" stroke="#701a75" stroke-width="1.5" fill="none" marker-end="url(#arr-solid)"/>
+      <text x="1132" y="434" class="msg-text">13: Rank models (R², MAE, RMSE) &amp; CI</text>
+
+      <line x1="1084" y1="455" x2="856" y2="455" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="890" y="450" class="ret-text">14: Best model (Linear Reg 81.9%), forecast kWh</text>
+
+      <path d="M 856 470 C 885 470, 885 492, 856 492" stroke="#b45309" stroke-width="1.5" fill="none" marker-end="url(#arr-solid)"/>
+      <text x="892" y="484" class="msg-text">15: 5-Tier DISCOM Slab Calculation (kWh -> ₹)</text>
+
+      <line x1="844" y1="505" x2="371" y2="505" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="430" y="500" class="ret-text">16: Predicted Bill (₹1,182), model rankings, feature importances</text>
+
+      <line x1="364" y1="520" x2="135" y2="520" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="160" y="515" class="ret-text">17: Update Dashboard &amp; Prediction view with charts</text>
+
+      <!-- PHASE 4: Advisory & Persistence -->
+      <line x1="135" y1="585" x2="364" y2="585" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="155" y="579" class="msg-text">18: Navigate to Tips / Click "Save to DB"</text>
+
+      <line x1="371" y1="605" x2="844" y2="605" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="440" y="599" class="msg-text">19: Evaluate 15-Rule Advisory &amp; format payload</text>
+
+      <line x1="856" y1="625" x2="1324" y2="625" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+      <text x="920" y="619" class="msg-text">20: INSERT into saved_bills / prediction_history (user JWT)</text>
+
+      <line x1="1324" y1="650" x2="371" y2="650" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="680" y="644" class="ret-text">21: Success confirmation (Tenant isolated via RLS)</text>
+
+      <line x1="364" y1="670" x2="135" y2="670" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-dash)"/>
+      <text x="160" y="664" class="ret-text">22: Display toast notification &amp; update Saved Bills</text>
+    </svg>
+  </div>
+
+  <div class="footer-bar">
+    <div>Protocol: <strong>RESTful JSON over HTTPS + Supabase GoTrue Auth Tokens</strong></div>
+    <div>Strict Walk-Forward Temporal Boundaries Prevent Future-Looking Data Leakage</div>
+    <div>⚡ GRID ElectroBill Predictor v2.0</div>
+  </div>
+</div>
+
+</body>
+</html>
